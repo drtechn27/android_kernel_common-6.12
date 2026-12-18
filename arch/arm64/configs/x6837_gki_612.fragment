@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Infinix HOT 40 Pro (X6837 / MT6789) GKI 6.12 config fragment.
+# Applied via scripts/kconfig/merge_config.sh on top of arch/arm64/configs/gki_defconfig.
+# Every symbol below was statically verified against gki_defconfig and 6.12 Kconfigs.
+
+# 1. Wireless stack required by MT6789 CONNAC1x gen4m WLAN & WEXT compatibility (gl_wext.c)
+CONFIG_CFG80211=m
+CONFIG_CFG80211_WEXT=y
+CONFIG_MAC80211=m
+
+# 2. Boot / reboot reason (reboot-mode.ko + syscon-reboot-mode.ko; OF=y & MFD_SYSCON=y in GKI)
+CONFIG_REBOOT_MODE=m
+CONFIG_SYSCON_REBOOT_MODE=m
+
+# 3. ARM DynamIQ Shared Unit PMU (arm_dsu_pmu.ko; ARM64=y in GKI)
+CONFIG_ARM_DSU_PMU=m
+
+# 4. IIO triggered buffer + kfifo buffer (industrialio-triggered-buffer.ko + kfifo_buf.ko; IIO=y in GKI)
+CONFIG_IIO_TRIGGERED_BUFFER=m
+
+# 5. MMC Command Queue HCI (cqhci.ko; dm-6.12 drivers/mmc/host/mtk-sd.c uses IS_ENABLED(CONFIG_MMC_CQHCI))
+CONFIG_MMC_CQHCI=m
+
+# 6. ZRAM default LZ4 & crypto LZO modules (lzo.ko + lzo-rle.ko)
+# Note: ZRAM=m, ZRAM_BACKEND_LZ4=y, ZRAM_BACKEND_LZO=y are already enabled in gki_defconfig;
+# LZO_COMPRESS and LZO_DECOMPRESS in lib/Kconfig are promptless and auto-selected by
+# ZRAM_BACKEND_LZO=y and CRYPTO_LZO=m.
+# CONFIG_ZRAM_DEF_COMP_LZORLE is not set
+CONFIG_ZRAM_DEF_COMP_LZ4=y
+CONFIG_CRYPTO_LZO=m
