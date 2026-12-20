@@ -29,3 +29,6 @@ CONFIG_MMC_CQHCI=m
 # CONFIG_ZRAM_DEF_COMP_LZORLE is not set
 CONFIG_ZRAM_DEF_COMP_LZ4=y
 CONFIG_CRYPTO_LZO=m
+
+# 7. GKI-parseable localversion so libvintf infers kernel FCM 202504 (Android 16 / 6.12)
+CONFIG_LOCALVERSION="-android16-7-x6837"
