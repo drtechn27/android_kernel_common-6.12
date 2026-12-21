@@ -30,5 +30,8 @@ CONFIG_MMC_CQHCI=m
 CONFIG_ZRAM_DEF_COMP_LZ4=y
 CONFIG_CRYPTO_LZO=m
 
-# 7. GKI-parseable localversion so libvintf infers kernel FCM 202504 (Android 16 / 6.12)
+# 7. TI syscon reset controller required by MT6789 infracfg_rst (ufshci@11270000, lvts@1100B000)
+CONFIG_RESET_TI_SYSCON=y
+
+# 8. GKI-parseable localversion so libvintf infers kernel FCM 202504 (Android 16 / 6.12)
 CONFIG_LOCALVERSION="-android16-7-x6837"
